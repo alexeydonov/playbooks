@@ -16,10 +16,9 @@
       "type": "cpu",
       "temp": true
     },
-    "memory",
     "gpu",
     "display",
-    "tpm",
+    "memory",
     "disk",
     {
       "type": "physicaldisk",
