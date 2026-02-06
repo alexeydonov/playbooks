@@ -162,32 +162,25 @@
         - { regexp: '^"\\e\[B":', line: '"\e\[B": history-search-forward' }
         - { regexp: '^set completion-ignore-case', line: 'set completion-ignore-case on' }
 
-    - name: Prompt colors
+    - name: Prompt color palette
       ansible.builtin.blockinfile:
         path: "{{ ansible_user_dir }}/.bashrc"
         create: true
         mode: '0644'
-        marker: "# {mark} prompt colors"
+        marker: "# {mark} prompt palette"
         block: |
-          gray=$(tput setaf 240)
-          blue=$(tput setaf 33)
-          green=$(tput setaf 40)
-          red=$(tput setaf 9)
-          pink=$(tput setaf 213)
-          magenta=$(tput setaf 201)
-          orange=$(tput setaf 208)
-          yellow=$(tput setaf 226)
-          white=$(tput setaf 15)
-          reset=$(tput sgr0)
+          ps_green="\[\e[38;5;34m\]\u\[\e[38;5;40m\]@\[\e[38;5;46m\]\h\[\033[0m\]:\[\e[38;5;154m\]\W \[\033[0m\]$ "
+          ps_lemon="\[\e[38;5;47m\]\u\[\e[38;5;156m\]@\[\e[38;5;227m\]\h\[\033[0m\]:\[\e[38;5;231m\]\W \[\033[0m\]$ "
+          ps_blue="\[\e[38;5;39m\]\u\[\e[38;5;45m\]@\[\e[38;5;51m\]\h\[\033[0m\]:\[\e[38;5;195m\]\W \[\033[0m\]$ "
+          ps_orange="\[\e[38;5;196m\]\u\[\e[38;5;202m\]@\[\e[38;5;208m\]\h\[\033[0m\]:\[\e[38;5;220m\]\W \[\033[0m\]$ "
+          ps_yellow="\[\e[38;5;216m\]\u\[\e[38;5;220m\]@\[\e[38;5;222m\]\h\[\033[0m\]:\[\e[38;5;229m\]\W \[\033[0m\]$ "
+          ps_pink="\[\e[38;5;165m\]\u\[\e[38;5;171m\]@\[\e[38;5;213m\]\h\[\033[0m\]:\[\e[38;5;219m\]\W \[\033[0m\]$ "
+          ps_mono="\[\e[38;5;243m\]\u\[\e[38;5;245m\]@\[\e[38;5;249m\]\h\[\033[0m\]:\[\e[38;5;254m\]\W \[\033[0m\]$ "
+          ps_root="\[\e[38;5;9m\]\u\[\e[38;5;9m\]@\[\e[38;5;9m\]\h\[\033[0m\]:\[\e[38;5;9m\]\w \[\033[0m\]$ "
         insertbefore: '^if \[ "\$color_prompt" = yes \]; then'
 
     - name: Prompt color
       when: prompt is defined
-      vars:
-        prompt_time: '\[${gray}\]\t '
-        prompt_chroot: '\[${white}\]${debian_chroot:+($debian_chroot)}'
-        prompt_path: '\[${{ prompt }}\]\u@\h\[${reset}\]:\[${blue}\]\W\[${reset}\]'
-        prompt_tail: ' \$ '
       ansible.builtin.lineinfile:
         path: "{{ ansible_user_dir }}/.bashrc"
         create: true
@@ -195,7 +188,7 @@
         regexp: '^\s*PS1='
         insertafter: '^if \[ "\$color_prompt" = yes \]; then'
         firstmatch: true
-        line: "    PS1='{{ prompt_chroot }}{{ prompt_path }}{{ prompt_tail }}'"
+        line: "    PS1=$ps_{{ prompt }}"
 
     - name: Editor
       ansible.builtin.lineinfile:
