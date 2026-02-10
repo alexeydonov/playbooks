@@ -8,28 +8,70 @@
 sudo apt install ansible git
 ```
 
-### server
+### server (inventory workflow)
 
 ```bash
-sudo ansible-pull --url https://github.com/alexeydonov/playbooks.git debian/server.yml
+git clone https://github.com/alexeydonov/playbooks.git
+cd playbooks
 ```
 
-### desktop
+Create an inventory for the target host (replace `server.example.com` and user as needed):
 
 ```bash
-sudo ansible-pull --url https://github.com/alexeydonov/playbooks.git debian/desktop.yml
+cat > inventory.ini <<'EOF'
+[server]
+server.example.com ansible_user=debian
+EOF
 ```
 
-### user
+```bash
+ansible-playbook -i inventory.ini debian/server.yml --become
+```
+
+### desktop (inventory workflow)
 
 ```bash
-ansible-pull --url https://github.com/alexeydonov/playbooks.git debian/user.yml
+git clone https://github.com/alexeydonov/playbooks.git
+cd playbooks
+```
+
+Create an inventory for the target host:
+
+```bash
+cat > inventory.ini <<'EOF'
+[desktop]
+desktop.example.com ansible_user=debian
+EOF
+```
+
+```bash
+ansible-playbook -i inventory.ini debian/desktop.yml --become
+```
+
+### user (inventory workflow)
+
+```bash
+git clone https://github.com/alexeydonov/playbooks.git
+cd playbooks
+```
+
+Create an inventory for the target host:
+
+```bash
+cat > inventory.ini <<'EOF'
+[user]
+workstation.example.com ansible_user=debian
+EOF
+```
+
+```bash
+ansible-playbook -i inventory.ini debian/user.yml
 ```
 
 For prompt colors use:
 
 ```bash
-ansible-pull --url https://github.com/alexeydonov/playbooks.git debian/user.yml -e prompt=PRESET
+ansible-playbook -i inventory.ini debian/user.yml -e prompt=PRESET
 ```
 
 Available presets:
@@ -49,14 +91,42 @@ Available presets:
 sudo port install ansible git
 ```
 
-### Ports
+### Ports (inventory workflow)
 
 ```zsh
-sudo ansible-pull --url https://github.com/alexeydonov/playbooks.git macos/ports.yml
+git clone https://github.com/alexeydonov/playbooks.git
+cd playbooks
 ```
 
-### user
+Create an inventory for the target host:
 
 ```zsh
-ansible-pull --url https://github.com/alexeydonov.net/playbooks.git macos/user.yml
+cat > inventory.ini <<'EOF'
+[ports]
+mac.example.com ansible_user=admin
+EOF
+```
+
+```zsh
+ansible-playbook -i inventory.ini macos/ports.yml --become
+```
+
+### user (inventory workflow)
+
+```zsh
+git clone https://github.com/alexeydonov/playbooks.git
+cd playbooks
+```
+
+Create an inventory for the target host:
+
+```zsh
+cat > inventory.ini <<'EOF'
+[user]
+mac.example.com ansible_user=admin
+EOF
+```
+
+```zsh
+ansible-playbook -i inventory.ini macos/user.yml
 ```
